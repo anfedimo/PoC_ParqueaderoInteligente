@@ -127,7 +127,9 @@ Asegúrese de que la carpeta data/ exista.
 
 Ejecute el simulador:
 
+```text
 python3 src/iot_simulator.py
+```
 
 
 Resultado Esperado: Creación del archivo data/historical_data.csv.
@@ -138,8 +140,9 @@ Este script entrena los modelos Híbridos (Random Forest) y los guarda en archiv
 
 Ejecute el script de entrenamiento:
 
+```text
 python3 src/ai_predictor.py
-
+```
 
 Resultado Esperado: Creación de data/car_rf_model.pkl y data/moto_rf_model.pkl.
 
@@ -149,8 +152,9 @@ Este script inicia la API de Flask, que carga los modelos .pkl y sirve la interf
 
 Ejecute la aplicación:
 
+```text
 python3 src/app.py
-
+```
 
 Acceder al Dashboard: Abra su navegador y navegue a la URL indicada por Flask, que usualmente es:
 
@@ -171,7 +175,9 @@ Descripción
 
 Respuesta Ejemplo
 
+```text
 /
+```
 
 GET
 
@@ -179,29 +185,41 @@ Sirve la interfaz web principal (index.html).
 
 HTML del Dashboard.
 
+```text
 /api/health
+```
 
 GET
 
 Verifica el estado del servicio API.
 
+```text
 {"status": "healthy"}
+```
 
+```text
 /api/sensor-data
+```
 
 GET
 
 Obtiene la ocupación actual simulada por IoT.
 
+```text
 {"car_occupied": 75, "moto_occupied": 35}
+```
 
+```text
 /api/predictions
+```
 
 GET
 
 Devuelve las predicciones de ocupación para las próximas 4 horas (IA).
 
+```text
 {"predictions": [{" +1h": "🚗 78/100, 🏍️ 32/50"}, ... ]}
+```
 
 🛡️ Licencia y Uso
 
