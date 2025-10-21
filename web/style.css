@@ -1,0 +1,121 @@
+body {
+    /* Fondo degradado: Blanco (arriba izquierda) a Naranja (abajo derecha) */
+    background: linear-gradient(to bottom right, white 0%, #ffebcd 30%, #ff8c00 100%); /* Naranja de Porvenir */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-container img {
+    height: 50px; /* Tamaño del logo */
+    margin-right: 15px;
+}
+
+main {
+    flex-grow: 1;
+    padding: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    /* Asegura que el main tome el espacio restante del viewport */
+    min-height: calc(100vh - 90px); /* 90px aprox para el header */
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /* Se añaden estilos para que las tarjetas ocupen el espacio horizontal de forma equilibrada */
+    flex: 1 1 450px; /* Flex-grow: 1, Flex-shrink: 1, Base-width: 450px */
+    display: flex;
+    flex-direction: column; /* Necesario para que el contenido dentro pueda crecer */
+}
+
+/* Estilos específicos para el contenedor del gráfico */
+#chart-container {
+    /* Permitir que la tarjeta de la gráfica crezca verticalmente */
+    flex-grow: 1;
+    /* Establecer una altura máxima para que no se estire demasiado y cause scroll */
+    max-height: 50vh; /* Limitar la altura al 50% del viewport */
+    min-height: 300px; /* Altura mínima para asegurar visibilidad */
+}
+
+/* Estilos para el canvas */
+#occupancyChart {
+    /* Esto es crucial: Chart.js necesita que su contenedor tenga altura si maintainAspectRatio es false */
+    flex-grow: 1;
+    min-height: 0; /* Permite que el elemento flex se encoja correctamente */
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+    border-left: 5px solid;
+}
+
+.alert.warning {
+    background-color: #fff3cd;
+    border-color: #ffc107;
+    color: #856404;
+}
+
+.alert.success {
+    background-color: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+}
+
+#status-check {
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.status-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.status-error {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Media query para móviles: Las tarjetas ocupan todo el ancho */
+@media (max-width: 900px) {
+    main {
+        padding: 15px;
+        flex-direction: column;
+    }
+
+    .card {
+        flex: 1 1 100%;
+        max-height: none !important; /* Permitir el crecimiento en móvil */
+    }
+
+    #chart-container {
+        /* En móvil, le damos una altura fija para que no se estire indefinidamente */
+        height: 400px;
+    }
+}
